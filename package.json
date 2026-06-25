@@ -1,0 +1,9 @@
+# ═══════════════════════════════════════════════════════════
+# 718DIGITAL API - CONFIGURATION
+# ═══════════════════════════════════════════════════════════
+
+PORT=3000
+MISTRAL_API_KEY=sk-VOTRE_CLE_MISTRAL_ICI
+MISTRAL_MODEL=mistral-large-latest
+CORS_ORIGINS=*
+NODE_ENV=production

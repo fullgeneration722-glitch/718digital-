@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>718DIGITAL // v2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#000;--surface:rgba(10,10,20,0.85);--primary:#00f0ff;--secondary:#ff00e5;--accent:#ffee00;--success:#00ff88;--danger:#ff0055;--text:#fff;--text-dim:rgba(255,255,255,0.6);--border:1px solid rgba(0,240,255,0.3);--glow:0 0 20px rgba(0,240,255,0.5);}
+body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 30%,rgba(0,240,255,0.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(255,0,229,0.15) 0%,transparent 50%);animation:bgPulse 8s ease-in-out infinite;}
+@keyframes bgPulse{0%,100%{opacity:1;}50%{opacity:0.7;}}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,240,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,0.05) 1px,transparent 1px);background-size:60px 60px;animation:gridScroll 30s linear infinite;}
+@keyframes gridScroll{0%{transform:translate(0,0);}100%{transform:translate(60px,60px);}}
+.scanlines{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0px,transparent 2px,rgba(0,240,255,0.03) 2px,rgba(0,240,255,0.03) 4px);}
+#app{position:relative;z-index:2;display:flex;min-height:100vh;}
+#sidebar{width:280px;background:var(--surface);backdrop-filter:blur(20px);border-right:var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;}
+#main{flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.sb-header{padding:24px 20px;border-bottom:var(--border);background:linear-gradient(135deg,rgba(0,240,255,0.1),rgba(255,0,229,0.1));}
+.sb-logo{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.sb-version{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:2px;margin-top:4px;}
+.sb-nav{padding:16px 12px;flex:1;}
+.nav-section{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:3px;color:var(--primary);margin:16px 8px 8px;text-transform:uppercase;}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:4px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:600;transition:all 0.2s;cursor:pointer;width:100%;text-align:left;color:var(--text-dim);background:none;}
+.nav-item:hover{color:var(--text);border-color:rgba(0,240,255,0.3);box-shadow:var(--glow);}
+.nav-item.active{background:linear-gradient(135deg,rgba(0,240,255,0.2),rgba(255,0,229,0.1));border-color:var(--primary);color:var(--text);box-shadow:var(--glow);}
+.nav-item i{font-size:20px;width:24px;text-align:center;}
+.panel{display:none;flex:1;padding:32px;overflow-y:auto;}
+.panel.active{display:block;}
+.card{background:var(--surface);backdrop-filter:blur(20px);border:var(--border);border-radius:16px;padding:24px;margin-bottom:20px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));}
+.card-title{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.card-title i{font-size:24px;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent;}
+#setup-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.95);backdrop-filter:blur(30px);display:flex;align-items:center;justify-content:center;padding:20px;}
+.setup-box{background:var(--surface);backdrop-filter:blur(30px);border:var(--border);border-radius:24px;padding:40px;width:100%;max-width:500px;box-shadow:0 0 80px rgba(0,240,255,0.3);}
+.setup-title{font-family:'Orbitron',sans-serif;font-size:42px;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-2px;margin-bottom:8px;}
+.setup-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--primary);letter-spacing:3px;margin-bottom:24px;}
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--primary);margin-bottom:6px;text-transform:uppercase;}
+.form-input{width:100%;padding:12px 16px;background:rgba(0,240,255,0.05);border:var(--border);border-radius:10px;font-size:14px;color:var(--text);transition:all 0.2s;font-family:'Rajdhani',sans-serif;}
+.form-input:focus{outline:none;border-color:var(--primary);background:rgba(0,240,255,0.1);box-shadow:var(--glow);}
+.cta-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--bg);border:none;border-radius:12px;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;box-shadow:0 0 30px rgba(0,240,255,0.5);margin-top:8px;}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,240,255,0.8);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.stat-card{background:var(--surface);backdrop-filter:blur(20px);border:var(--border);border-radius:16px;padding:20px;position:relative;overflow:hidden;transition:all 0.3s;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-card:nth-child(1)::before{background:var(--primary);}
+.stat-card:nth-child(2)::before{background:var(--secondary);}
+.stat-card:nth-child(3)::before{background:var(--accent);}
+.stat-card:nth-child(4)::before{background:var(--success);}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;}
+.stat-val{font-family:'Orbitron',sans-serif;font-size:36px;font-weight:900;background:linear-gradient(135deg,var(--text),var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.wf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:20px;}
+.wf-card{background:var(--surface);backdrop-filter:blur(20px);border:var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden;transition:all 0.3s;}
+.wf-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;}
+.wf-card:nth-child(1)::before{background:var(--primary);}
+.wf-card:nth-child(2)::before{background:var(--secondary);}
+.wf-card:nth-child(3)::before{background:var(--accent);}
+.wf-card:nth-child(4)::before{background:var(--success);}
+.wf-card:nth-child(5)::before{background:var(--danger);}
+.wf-card:nth-child(6)::before{background:linear-gradient(135deg,var(--primary),var(--secondary));}
+.wf-card:hover{border-color:rgba(0,240,255,0.5);box-shadow:var(--glow);transform:translateY(-2px);}
+.wf-card-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(0,240,255,0.2);}
+.wf-card-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--bg);}
+.wf-card:nth-child(1) .wf-card-icon{background:var(--primary);}
+.wf-card:nth-child(2) .wf-card-icon{background:var(--secondary);}
+.wf-card:nth-child(3) .wf-card-icon{background:var(--accent);}
+.wf-card:nth-child(4) .wf-card-icon{background:var(--success);}
+.wf-card:nth-child(5) .wf-card-icon{background:var(--danger);}
+.wf-card:nth-child(6) .wf-card-icon{background:linear-gradient(135deg,var(--primary),var(--secondary));}
+.wf-card-title{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;}
+.wf-card-subtitle{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.wf-chat-area{background:rgba(0,0,0,0.5);border:var(--border);border-radius:12px;padding:14px;min-height:160px;max-height:260px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;}
+.wf-bot-msg{background:rgba(0,240,255,0.1);border:1px solid rgba(0,240,255,0.3);color:var(--primary);padding:10px 14px;border-radius:12px 12px 12px 4px;align-self:flex-start;max-width:85%;}
+.wf-user-msg{background:rgba(255,0,229,0.1);border:1px solid rgba(255,0,229,0.3);color:var(--secondary);padding:10px 14px;border-radius:12px 12px 4px 12px;align-self:flex-end;max-width:85%;}
+.wf-input,.wf-textarea{width:100%;padding:12px 14px;background:rgba(0,240,255,0.05);border:var(--border);border-radius:10px;font-size:13px;color:var(--text);margin-bottom:10px;transition:all 0.2s;font-family:'Rajdhani',sans-serif;}
+.wf-textarea{resize:vertical;min-height:80px;}
+.wf-input:focus,.wf-textarea:focus{outline:none;border-color:var(--primary);background:rgba(0,240,255,0.1);box-shadow:var(--glow);}
+.wf-btn{padding:12px 20px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--bg);border:none;border-radius:10px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 20px rgba(0,240,255,0.3);}
+.wf-btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,240,255,0.6);}
+.wf-btn-full{width:100%;justify-content:center;}
+.wf-result{margin-top:12px;padding:14px;background:rgba(0,0,0,0.5);border:var(--border);border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;white-space:pre-wrap;min-height:50px;max-height:280px;overflow-y:auto;color:var(--primary);}
+.wf-result:empty::before{content:'> AWAITING INPUT...';color:var(--text-dim);}
+.wf-result.error{color:var(--danger);border-color:var(--danger);}
+.wf-result.success{color:var(--success);}
+#topbar{padding:16px 24px;background:var(--surface);backdrop-filter:blur(20px);border-bottom:var(--border);display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10;}
+.topbar-title{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--text),var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.topbar-actions{margin-left:auto;display:flex;gap:10px;align-items:center;}
+.tb-btn{width:44px;height:44px;background:rgba(0,240,255,0.1);border:var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--primary);transition:all 0.2s;cursor:pointer;}
+.tb-btn:hover{background:rgba(0,240,255,0.2);box-shadow:var(--glow);transform:translateY(-2px);}
+.api-pill{padding:10px 18px;background:linear-gradient(135deg,rgba(0,240,255,0.2),rgba(255,0,229,0.1));border:var(--border);border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--primary);letter-spacing:1px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:all 0.2s;}
+.api-pill:hover{box-shadow:var(--glow);transform:translateY(-2px);}
+@media(max-width:900px){#sidebar{width:70px;}.sb-logo,.sb-version,.nav-item span,.nav-section{display:none;}.stats-grid{grid-template-columns:repeat(2,1fr);}.wf-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="scanlines"></div>
+
+<div id="setup-overlay">
+  <div class="setup-box">
+    <div class="setup-title">718DIGITAL</div>
+    <div class="setup-sub">v2026 // REVOLUTIONARY AI PLATFORM</div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="login-email" placeholder="vous@exemple.com"/></div>
+    <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" type="password" id="login-password" placeholder="••••••••"/></div>
+    <div class="form-group"><label class="form-label">Clé API Mistral</label><input class="form-input" type="password" id="api-key" placeholder="sk-..."/></div>
+    <div class="form-group"><label class="form-label">URL API Backend</label><input class="form-input" type="url" id="api-718-url" value="https://718digital-api.onrender.com"/></div>
+    <button class="cta-btn" onclick="launchApp()">▶ INITIALISER</button>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+  <nav id="sidebar">
+    <div class="sb-header">
+      <div class="sb-logo">718DIGITAL</div>
+      <div class="sb-version">SYSTEM ONLINE</div>
+    </div>
+    <div class="sb-nav">
+      <div class="nav-section">MAIN</div>
+      <button class="nav-item active" onclick="showPanel('dashboard')"><i class="ti ti-dashboard"></i><span>Dashboard</span></button>
+      <div class="nav-section">WORKFLOW</div>
+      <button class="nav-item" onclick="showPanel('workflow718')"><i class="ti ti-briefcase"></i><span>Workflow</span></button>
+    </div>
+  </nav>
+  <div id="main">
+    <div id="topbar">
+      <span class="topbar-title" id="page-title">DASHBOARD</span>
+      <div class="topbar-actions">
+        <button class="tb-btn" onclick="showPanel('workflow718')"><i class="ti ti-briefcase"></i></button>
+        <div class="api-pill" onclick="showApiModal()"><i class="ti ti-key"></i><span>API KEY</span></div>
+      </div>
+    </div>
+    <div class="panel active" id="panel-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Messages</div><div class="stat-val" id="stat-msgs">0</div></div>
+        <div class="stat-card"><div class="stat-label">Projets</div><div class="stat-val" id="stat-files">0</div></div>
+        <div class="stat-card"><div class="stat-label">QR Scans</div><div class="stat-val" id="stat-qr">0</div></div>
+        <div class="stat-card"><div class="stat-label">Connecteurs</div><div class="stat-val" id="stat-conn">0</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-briefcase"></i>WORKFLOW 718DIGITAL</div>
+        <p style="margin-bottom:16px;color:var(--text-dim);">Système complet : Accueil → Brief → Devis → Concept → Livraison</p>
+        <button class="wf-btn" onclick="showPanel('workflow718')"><i class="ti ti-rocket"></i>ACCÉDER AU WORKFLOW</button>
+      </div>
+    </div>
+    <div class="panel" id="panel-workflow718">
+      <div class="wf-grid">
+        <div class="wf-card">
+          <div class="wf-card-header">
+            <div class="wf-card-icon"><i class="ti ti-messages"></i></div>
+            <div><div class="wf-card-title">ACCUEIL CLIENT</div><div class="wf-card-subtitle">AGENT 00</div></div>
+          </div>
+          <div class="wf-chat-area" id="wf-chatMessages">
+            <p class="wf-bot-msg">> Bonjour ! Je suis l'assistant 718Digital.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input type="text" class="wf-input" id="wf-clientMessage" placeholder="Votre message..." style="margin:0;flex:1;" onkeypress="if(event.key==='Enter')wfSendMessage()"/>
+            <button class="wf-btn" onclick="wfSendMessage()"><i class="ti ti-send"></i></button>
+          </div>
+        </div>
+        <div class="wf-card">
+          <div class="wf-card-header">
+            <div class="wf-card-icon"><i class="ti ti-file-text"></i></div>
+            <div><div class="wf-card-title">BRIEF</div><div class="wf-card-subtitle">AGENT 01</div></div>
+          </div>
+          <div>
+            <input type="text" class="wf-input" id="wf-clientName" placeholder="Nom client"/>
+            <input type="text" class="wf-input" id="wf-serviceType" placeholder="Service"/>
+            <textarea class="wf-textarea" id="wf-briefDescription" placeholder="Description..." rows="3"></textarea>
+            <button class="wf-btn wf-btn-full" onclick="wfSubmitBrief()"><i class="ti ti-sparkles"></i>GÉNÉRER BRIEF</button>
+          </div>
+          <div class="wf-result" id="wf-briefResult"></div>
+        </div>
+        <div class="wf-card">
+          <div class="wf-card-header">
+            <div class="wf-card-icon"><i class="ti ti-receipt"></i></div>
+            <div><div class="wf-card-title">DEVIS</div><div class="wf-card-subtitle">AGENT 02</div></div>
+          </div>
+          <div>
+            <textarea class="wf-textarea" id="wf-devisBrief" placeholder="Brief..." rows="3"></textarea>
+            <button class="wf-btn wf-btn-full" onclick="wfSubmitDevis()"><i class="ti ti-calculator"></i>GÉNÉRER DEVIS</button>
+          </div>
+          <div class="wf-result" id="wf-devisResult"></div>
+        </div>
+        <div class="wf-card">
+          <div class="wf-card-header">
+            <div class="wf-card-icon"><i class="ti ti-palette"></i></div>
+            <div><div class="wf-card-title">CONCEPT</div><div class="wf-card-subtitle">AGENT 03</div></div>
+          </div>
+          <div>
+            <input type="text" class="wf-input" id="wf-conceptClient" placeholder="Client"/>
+            <input type="text" class="wf-input" id="wf-conceptService" placeholder="Service"/>
+            <textarea class="wf-textarea" id="wf-conceptBrief" placeholder="Brief..." rows="3"></textarea>
+            <button class="wf-btn wf-btn-full" onclick="wfSubmitConcept()"><i class="ti ti-brush"></i>GÉNÉRER CONCEPT</button>
+          </div>
+          <div class="wf-result" id="wf-conceptResult"></div>
+        </div>
+        <div class="wf-card">
+          <div class="wf-card-header">
+            <div class="wf-card-icon"><i class="ti ti-package"></i></div>
+            <div><div class="wf-card-title">LIVRAISON</div><div class="wf-card-subtitle">AGENT 07</div></div>
+          </div>
+          <div>
+            <input type="text" class="wf-input" id="wf-livraisonClient" placeholder="Client"/>
+            <input type="url" class="wf-input" id="wf-livraisonUrl" placeholder="URL livrable"/>
+            <button class="wf-btn wf-btn-full" onclick="wfSubmitLivraison()"><i class="ti ti-send"></i>ENVOYER</button>
+          </div>
+          <div class="wf-result" id="wf-livraisonResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var apiKey='',api718Url='https://718digital-api.onrender.com';
+function launchApp(){
+  var k=document.getElementById('api-key').value.trim();
+  if(!k){alert('Clé API requise');return;}
+  apiKey=k;
+  api718Url=document.getElementById('api-718-url').value.trim()||api718Url;
+  document.getElementById('setup-overlay').style.display='none';
+  document.getElementById('app').style.display='flex';
+}
+function showPanel(name){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('panel-'+name).classList.add('active');
+  document.getElementById('page-title').textContent=name.toUpperCase();
+  document.querySelectorAll('.nav-item').forEach(function(i){i.classList.remove('active');});
+}
+function showApiModal(){var k=prompt('Nouvelle clé API:');if(k){apiKey=k;alert('Clé mise à jour');}}
+async function wfCallAPI(endpoint,data){
+  var r=await fetch(api718Url+endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return await r.json();
+}
+async function wfSendMessage(){
+  var msg=document.getElementById('wf-clientMessage').value.trim();
+  if(!msg)return;
+  var chat=document.getElementById('wf-chatMessages');
+  chat.innerHTML+='<p class="wf-user-msg">> '+msg+'</p>';
+  document.getElementById('wf-clientMessage').value='';
+  try{
+    var r=await wfCallAPI('/webhook/agent-00',{message:msg});
+    chat.innerHTML+='<p class="wf-bot-msg">> '+r.response+'</p>';
+  }catch(e){
+    chat.innerHTML+='<p class="wf-bot-msg" style="color:var(--danger);">> ERROR: '+e.message+'</p>';
+  }
+  chat.scrollTop=chat.scrollHeight;
+}
+async function wfSubmitBrief(){
+  var r=document.getElementById('wf-briefResult');
+  r.className='wf-result';r.textContent='> GENERATING...';
+  try{
+    var res=await wfCallAPI('/webhook/agent-01',{formData:{nom:document.getElementById('wf-clientName').value,service:document.getElementById('wf-serviceType').value,description:document.getElementById('wf-briefDescription').value}});
+    r.className='wf-result success';r.textContent='> '+res.brief;
+  }catch(e){r.className='wf-result error';r.textContent='> ERROR: '+e.message;}
+}
+async function wfSubmitDevis(){
+  var r=document.getElementById('wf-devisResult');
+  r.className='wf-result';r.textContent='> GENERATING...';
+  try{
+    var res=await wfCallAPI('/webhook/agent-02',{brief:document.getElementById('wf-devisBrief').value});
+    var d=res.devis;
+    r.className='wf-result success';
+    r.textContent='> DEVIS\nService: '+d.service+'\nPrix HT: '+(d.prix_ht||0).toLocaleString()+' FCFA\nTVA: '+d.tva+'%\nTotal: '+(d.total_ttc||0).toLocaleString()+' FCFA\nDélai: '+d.duree;
+  }catch(e){r.className='wf-result error';r.textContent='> ERROR: '+e.message;}
+}
+async function wfSubmitConcept(){
+  var r=document.getElementById('wf-conceptResult');
+  r.className='wf-result';r.textContent='> GENERATING...';
+  try{
+    var res=await wfCallAPI('/webhook/agent-03',{clientName:document.getElementById('wf-conceptClient').value,serviceType:document.getElementById('wf-conceptService').value,brief:document.getElementById('wf-conceptBrief').value});
+    r.className='wf-result success';r.textContent='> '+res.result.content;
+  }catch(e){r.className='wf-result error';r.textContent='> ERROR: '+e.message;}
+}
+async function wfSubmitLivraison(){
+  var r=document.getElementById('wf-livraisonResult');
+  r.className='wf-result';r.textContent='> SENDING...';
+  try{
+    var res=await wfCallAPI('/webhook/agent-07',{clientName:document.getElementById('wf-livraisonClient').value,livrableUrl:document.getElementById('wf-livraisonUrl').value});
+    r.className='wf-result success';r.textContent='> '+res.message;
+  }catch(e){r.className='wf-result error';r.textContent='> ERROR: '+e.message;}
+}
+</script>
+</body>
+</html>
